@@ -1,0 +1,1 @@
+{"name":"qizuo","private":true,"scripts":{"start":"node server.js","test":"node test.js"},"dependencies":{"vue":"2.6.11"}}

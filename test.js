@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict')
+const {dayKey,started,occupied,conflict}=require('./rules')
+assert.equal(dayKey(1,new Date(2026,11,31)),'2027-01-01')
+assert.equal(dayKey(1,new Date(2028,1,28)),'2028-02-29')
+const d='2027-01-02', list=[{day:d,time:2,room:0,n:1}]
+assert(!started(d,2,new Date(2027,0,2,13,59)))
+assert(started(d,2,new Date(2027,0,2,14,0)))
+assert(conflict(list,d,2))
+assert(!conflict(list,d,3))
+assert(!conflict(list,'2027-01-03',2))
+for(let i=1;i<=32;i++)assert.equal(occupied(d,2,1,i),occupied(d,2,1,i))
+console.log('PASS: calendar, start time, conflicts, stable layout')
